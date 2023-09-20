@@ -37,26 +37,23 @@ public extension Zstd {
     .init(cString: ZSTD_versionString())
   }
 
+  enum FrameContentSize {
+    case valid(UInt64)
+    case unknown
+    case error
+  }
+
   @inlinable
   @_alwaysEmitIntoClient
-  static func getFrameContentSize(src: any ContiguousBytes) -> Result<UInt64, ZstdError> {
-    valueOrZstdError {
-      src.withUnsafeBytes { src in
-        ZSTD_getFrameContentSize(src.baseAddress, src.count)
-      }
+  static func getFrameContentSize(src: any ContiguousBytes) -> FrameContentSize {
+    let size = src.withUnsafeBytes { src in
+      ZSTD_getFrameContentSize(src.baseAddress, src.count)
     }
-  }
-
-  @inlinable
-  @_alwaysEmitIntoClient
-  static var contentSizeError: UInt64 {
-    ZSTD_CONTENTSIZE_ERROR
-  }
-
-  @inlinable
-  @_alwaysEmitIntoClient
-  static var contentSizeUnknown: UInt64 {
-    ZSTD_CONTENTSIZE_UNKNOWN
+    switch size {
+    case ZSTD_CONTENTSIZE_ERROR: return .error
+    case ZSTD_CONTENTSIZE_UNKNOWN: return .unknown
+    default: return .valid(size)
+    }
   }
 
   @inlinable
