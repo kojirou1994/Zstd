@@ -6,16 +6,16 @@ public final class ZstdCompressionDictionary {
 
   @inlinable
   @_alwaysEmitIntoClient
-  public init(buffer: any ContiguousBytes, compressionLevel: Int32) throws {
+  public init(buffer: any ContiguousBytes, compressionLevel: Zstd.CompressionLevel) throws {
     op = try buffer.withUnsafeBytes { buffer in
-      try ZSTD_createCDict(buffer.baseAddress, buffer.count, compressionLevel).zstdUnwrap()
+      try ZSTD_createCDict(buffer.baseAddress, buffer.count, compressionLevel.rawValue).zstdUnwrap()
     }
   }
 
   @inlinable
   @_alwaysEmitIntoClient
-  public init(compressionLevel: Int32) throws {
-    op = try ZSTD_createCDict(nil, 0, compressionLevel).zstdUnwrap()
+  public init(compressionLevel: Zstd.CompressionLevel) throws {
+    op = try ZSTD_createCDict(nil, 0, compressionLevel.rawValue).zstdUnwrap()
   }
 
   @inlinable

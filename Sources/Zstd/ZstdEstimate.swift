@@ -5,8 +5,8 @@ public extension Zstd {
 
   @inlinable
   @_alwaysEmitIntoClient
-  static func compressionContextSize(compressionLevel: Int32) -> Int {
-    ZSTD_estimateCCtxSize(compressionLevel)
+  static func compressionContextSize(compressionLevel: CompressionLevel) -> Int {
+    ZSTD_estimateCCtxSize(compressionLevel.rawValue)
   }
 
   @inlinable
@@ -23,8 +23,8 @@ public extension Zstd {
 
   @inlinable
   @_alwaysEmitIntoClient
-  static func compressionStreamSize(compressionLevel: Int32) -> Int {
-    ZSTD_estimateCStreamSize(compressionLevel)
+  static func compressionStreamSize(compressionLevel: CompressionLevel) -> Int {
+    ZSTD_estimateCStreamSize(compressionLevel.rawValue)
   }
 
   @inlinable
@@ -49,8 +49,8 @@ public extension Zstd {
 
   @inlinable
   @_alwaysEmitIntoClient
-  static func compressionDictionarySize(dictsize: Int, compressionLevel: Int32) -> Int {
-    ZSTD_estimateCDictSize(dictsize, compressionLevel)
+  static func compressionDictionarySize(dictsize: Int, compressionLevel: CompressionLevel) -> Int {
+    ZSTD_estimateCDictSize(dictsize, compressionLevel.rawValue)
   }
 
   @inlinable

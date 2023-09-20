@@ -19,10 +19,10 @@ public struct ZstdCompressionContext: ~Copyable {
 
   @inlinable
   @_alwaysEmitIntoClient
-  public func compress(src: any ContiguousBytes, dst: UnsafeMutableRawBufferPointer, compressionLevel: Int32) -> Result<Int, ZstdError> {
+  public func compress(src: any ContiguousBytes, dst: UnsafeMutableRawBufferPointer, compressionLevel: Zstd.CompressionLevel) -> Result<Int, ZstdError> {
     valueOrZstdError {
       src.withUnsafeBytes { src in
-        ZSTD_compressCCtx(context, dst.baseAddress, dst.count, src.baseAddress, src.count, compressionLevel)
+        ZSTD_compressCCtx(context, dst.baseAddress, dst.count, src.baseAddress, src.count, compressionLevel.rawValue)
       }
     }
   }
@@ -39,11 +39,11 @@ public struct ZstdCompressionContext: ~Copyable {
 
   @inlinable
   @_alwaysEmitIntoClient
-  public func compress(src: any ContiguousBytes, dst: UnsafeMutableRawBufferPointer, dictionary: any ContiguousBytes, compressionLevel: Int32) -> Result<Int, ZstdError> {
+  public func compress(src: any ContiguousBytes, dst: UnsafeMutableRawBufferPointer, dictionary: any ContiguousBytes, compressionLevel: Zstd.CompressionLevel) -> Result<Int, ZstdError> {
     valueOrZstdError {
       src.withUnsafeBytes { src in
         dictionary.withUnsafeBytes { dictionary in
-          ZSTD_compress_usingDict(context, dst.baseAddress, dst.count, src.baseAddress, src.count, dictionary.baseAddress, dictionary.count, compressionLevel)
+          ZSTD_compress_usingDict(context, dst.baseAddress, dst.count, src.baseAddress, src.count, dictionary.baseAddress, dictionary.count, compressionLevel.rawValue)
         }
       }
     }

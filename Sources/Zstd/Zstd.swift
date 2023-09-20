@@ -8,10 +8,12 @@ public extension Zstd {
 
   @inlinable
   @_alwaysEmitIntoClient
-  static func compress(src: any ContiguousBytes, dst: UnsafeMutableRawBufferPointer, compressionLevel: Int32) -> Result<Int, ZstdError> {
+  static func compress(src: any ContiguousBytes, dst: UnsafeMutableRawBufferPointer, compressionLevel: CompressionLevel) -> Result<Int, ZstdError> {
     src.withUnsafeBytes { src in
-      valueOrZstdError {
-        ZSTD_compress(dst.baseAddress, dst.count, src.baseAddress, src.count, compressionLevel)
+      assert(dst.count >= maximumCompressedSize(srcSize: src.count),
+        "no enough space to successfully compress the data.")
+      return valueOrZstdError {
+        ZSTD_compress(dst.baseAddress, dst.count, src.baseAddress, src.count, compressionLevel.rawValue)
       }
     }
   }
@@ -66,16 +68,26 @@ public extension Zstd {
     }
   }
 
-  @inlinable
-  @_alwaysEmitIntoClient
-  static var compressionLevelRange: ClosedRange<Int32> {
-    ZSTD_minCLevel()...ZSTD_maxCLevel()
-  }
+  struct CompressionLevel: RawRepresentable, ExpressibleByIntegerLiteral {
+    public let rawValue: Int32
+    @inlinable
+    public init(rawValue: Int32) {
+      self.rawValue = rawValue
+    }
+    @inlinable
+    public init(integerLiteral value: Int32) {
+      self.rawValue = value
+    }
 
-  @inlinable
-  @_alwaysEmitIntoClient
-  static var defaultCompressionLevel: Int32 {
-    ZSTD_defaultCLevel()
+    @inlinable
+    @_alwaysEmitIntoClient
+    public static var min: Self { .init(rawValue: ZSTD_minCLevel()) }
+    @inlinable
+    @_alwaysEmitIntoClient
+    public static var max: Self { .init(rawValue: ZSTD_maxCLevel()) }
+    @inlinable
+    @_alwaysEmitIntoClient
+    public static var `default`: Self { .init(rawValue: ZSTD_defaultCLevel()) }
   }
 
   @inlinable

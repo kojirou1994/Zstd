@@ -6,8 +6,9 @@ final class ZstdLinkTests: XCTestCase {
     print(Zstd.version.string)
     print(Zstd.versionNumber)
 
-    print(Zstd.compressionLevelRange)
-    print(Zstd.defaultCompressionLevel)
+    print(Zstd.CompressionLevel.min)
+    print(Zstd.CompressionLevel.max)
+    print(Zstd.CompressionLevel.default)
 
     print("compressionInputBufferSize", Zstd.compressionInputBufferSize)
     print("compressionOutputBufferSize", Zstd.compressionOutputBufferSize)
