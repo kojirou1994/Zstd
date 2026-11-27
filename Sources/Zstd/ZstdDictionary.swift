@@ -6,15 +6,16 @@ public final class ZstdCompressionDictionary {
 
   @inlinable
   @_alwaysEmitIntoClient
-  public init(buffer: any ContiguousBytes, compressionLevel: Zstd.CompressionLevel) throws {
+  public init(buffer: any ContiguousBytes, compressionLevel: Zstd.CompressionLevel) throws(ZstdError) {
     op = try buffer.withUnsafeBytes { buffer in
-      try ZSTD_createCDict(buffer.baseAddress, buffer.count, compressionLevel.rawValue).zstdUnwrap()
+      ZSTD_createCDict(buffer.baseAddress, buffer.count, compressionLevel.rawValue)
     }
+    .zstdUnwrap()
   }
 
   @inlinable
   @_alwaysEmitIntoClient
-  public init(compressionLevel: Zstd.CompressionLevel) throws {
+  public init(compressionLevel: Zstd.CompressionLevel) throws(ZstdError) {
     op = try ZSTD_createCDict(nil, 0, compressionLevel.rawValue).zstdUnwrap()
   }
 
@@ -37,10 +38,11 @@ public final class ZstdDecompressionDictionary {
 
   @inlinable
   @_alwaysEmitIntoClient
-  public init(buffer: any ContiguousBytes) throws {
+  public init(buffer: any ContiguousBytes) throws(ZstdError) {
     op = try buffer.withUnsafeBytes { buffer in
-      try ZSTD_createDDict(buffer.baseAddress, buffer.count).zstdUnwrap()
+      ZSTD_createDDict(buffer.baseAddress, buffer.count)
     }
+    .zstdUnwrap()
   }
 
   @inlinable

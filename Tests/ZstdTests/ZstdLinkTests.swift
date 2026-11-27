@@ -15,8 +15,8 @@ final class ZstdLinkTests: XCTestCase {
     print("decompressionInputBufferSize", Zstd.decompressionInputBufferSize)
     print("decompressionOutputBufferSize", Zstd.decompressionOutputBufferSize)
 
-    print(try Zstd.CompressionParameter.compressionLevel.bounds.get())
-    print(try Zstd.CompressionParameter.nbWorkers.bounds.get())
+    print(try Zstd.CompressionParameter.compressionLevel.bounds)
+    print(try Zstd.CompressionParameter.nbWorkers.bounds)
 
   }
 }

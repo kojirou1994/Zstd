@@ -8,24 +8,24 @@ public extension Zstd {
 
   @inlinable
   @_alwaysEmitIntoClient
-  static func compress(src: any ContiguousBytes, dst: UnsafeMutableRawBufferPointer, compressionLevel: CompressionLevel) -> Result<Int, ZstdError> {
-    src.withUnsafeBytes { src in
+  static func compress(src: any ContiguousBytes, dst: UnsafeMutableRawBufferPointer, compressionLevel: CompressionLevel) throws(ZstdError) -> Int {
+    try src.withUnsafeBytes { src in
       assert(dst.count >= maximumCompressedSize(srcSize: src.count),
         "no enough space to successfully compress the data.")
       return valueOrZstdError {
         ZSTD_compress(dst.baseAddress, dst.count, src.baseAddress, src.count, compressionLevel.rawValue)
       }
-    }
+    }.get()
   }
 
   @inlinable
   @_alwaysEmitIntoClient
-  static func decompress(src: any ContiguousBytes, dst: UnsafeMutableRawBufferPointer) -> Result<Int, ZstdError> {
-    src.withUnsafeBytes { src in
+  static func decompress(src: any ContiguousBytes, dst: UnsafeMutableRawBufferPointer) throws(ZstdError) -> Int {
+    try src.withUnsafeBytes { src in
       valueOrZstdError {
         ZSTD_decompress(dst.baseAddress, dst.count, src.baseAddress, src.count)
       }
-    }
+    }.get()
   }
 
   @inlinable
@@ -60,12 +60,12 @@ public extension Zstd {
 
   @inlinable
   @_alwaysEmitIntoClient
-  static func findFrameCompressedSize(src: any ContiguousBytes) -> Result<Int, ZstdError> {
-    valueOrZstdError {
+  static func findFrameCompressedSize(src: any ContiguousBytes) throws(ZstdError) -> Int {
+    try valueOrZstdError {
       src.withUnsafeBytes { src in
         ZSTD_findFrameCompressedSize(src.baseAddress, src.count)
       }
-    }
+    }.get()
   }
 
   struct CompressionLevel: RawRepresentable, ExpressibleByIntegerLiteral {
@@ -275,15 +275,19 @@ public extension Zstd.Strategy {
 public extension Zstd.CompressionParameter {
   @inlinable
   @_alwaysEmitIntoClient
-  var bounds: Result<ClosedRange<Int32>, ZstdError> {
-    ZSTD_cParam_getBounds(self).toResult()
+  var bounds: ClosedRange<Int32> {
+    get throws(ZstdError) {
+      try ZSTD_cParam_getBounds(self).toResult().get()
+    }
   }
 }
 
 public extension Zstd.DecompressionParameter {
   @inlinable
   @_alwaysEmitIntoClient
-  var bounds: Result<ClosedRange<Int32>, ZstdError> {
-    ZSTD_dParam_getBounds(self).toResult()
+  var bounds: ClosedRange<Int32> {
+    get throws(ZstdError) {
+      try ZSTD_dParam_getBounds(self).toResult().get()
+    }
   }
 }
