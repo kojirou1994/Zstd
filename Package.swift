@@ -1,4 +1,4 @@
-// swift-tools-version: 5.9
+// swift-tools-version: 6.3
 
 import PackageDescription
 import Foundation
@@ -51,7 +51,7 @@ let package = Package(
     .library(name: swiftZstd.name, targets: [swiftZstd.name]),
   ],
   dependencies: [
-    .package(url: "https://github.com/kojirou1994/CUtility.git", from: "0.1.0"),
+    .package(url: "https://github.com/kojirou1994/CUtility.git", from: "0.8.0"),
   ],
   targets: [
     cZstd,

@@ -1,16 +1,15 @@
 {
-  "object": {
-    "pins": [
-      {
-        "package": "CUtility",
-        "repositoryURL": "https://github.com/kojirou1994/CUtility.git",
-        "state": {
-          "branch": null,
-          "revision": "a76f4ae5e21ce807336a3cd77602f687b8e6e0e5",
-          "version": "0.2.3"
-        }
+  "originHash" : "9191af6c605c2cedcafb083fcc6a5599560393c753918c17e99eaeeba1462592",
+  "pins" : [
+    {
+      "identity" : "cutility",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kojirou1994/CUtility.git",
+      "state" : {
+        "revision" : "531cb3464a67d3978e3c6a5ba6cb0d77d3eed462",
+        "version" : "0.8.4"
       }
-    ]
-  },
-  "version": 1
+    }
+  ],
+  "version" : 3
 }
