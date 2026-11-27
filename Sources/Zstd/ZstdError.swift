@@ -20,7 +20,8 @@ public struct ZstdError: RawRepresentable, Error, CustomStringConvertible {
   }
 }
 
-@inlinable
+@export(implementation)
+@inline(always)
 func valueOrZstdError<T: FixedWidthInteger>(_ body: () -> T) -> Result<T, ZstdError> {
   let v = body()
   if _slowPath(ZSTD_isError(Int(v)) != 0) {
@@ -29,7 +30,8 @@ func valueOrZstdError<T: FixedWidthInteger>(_ body: () -> T) -> Result<T, ZstdEr
   return .success(v)
 }
 
-@inlinable
+@export(implementation)
+@inline(always)
 func nothingOrZstdError(_ body: () -> Int) -> Result<Void, ZstdError> {
   valueOrZstdError(body).map { _ in () }
 }
